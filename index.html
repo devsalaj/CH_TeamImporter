@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('css-styles'); ?>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Dashboard View -->
+      <div id="view-dashboard" class="view">
+        <h1>CricHeroes Importer</h1>
+        
+        <div class="card">
+          <h2>Team Import</h2>
+          <div class="input-group">
+            <input type="text" id="team-url" placeholder="Enter CricHeroes Team URL (e.g., https://cricheroes.in/team-profile/...)">
+          </div>
+          <button id="btn-import">Import Team Members</button>
+        </div>
+
+        <div id="import-status" class="card hidden">
+          <h3 id="status-text">Importing...</h3>
+          <div id="progress-indicator"></div>
+        </div>
+
+        <div id="results-container" class="card hidden">
+          <h3>Scraped Players</h3>
+          <div id="player-list" class="player-list"></div>
+          <div style="margin-top: 24px;">
+            <button id="btn-save-to-sheet" class="primary">Save to Spreadsheet</button>
+            <button id="btn-clear" style="margin-left: 8px;">Clear</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Client Scripts -->
+    <script>
+      // Global state
+      const state = {
+        players: []
+      };
+    </script>
+    <?!= include('index-js'); ?>
+  </body>
+</html>

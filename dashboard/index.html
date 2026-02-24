@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricHeroes Importer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --surface: #111827;
+            --surface2: #1a2235;
+            --border: #1e2d45;
+            --accent: #e8342a;
+            --accent2: #ff6b35;
+            --green: #22c55e;
+            --yellow: #f59e0b;
+            --blue: #3b82f6;
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #475569;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a0a0a 50%, #0a0e1a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: var(--text2);
+            font-weight: 400;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--text3);
+            transition: all 0.3s;
+        }
+
+        .status-pill.running .status-dot {
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.8); }
+        }
+
+        /* Main Layout */
+        .main {
+            padding: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+        }
+
+        .left-col { display: flex; flex-direction: column; gap: 24px; }
+        .right-col { display: flex; flex-direction: column; gap: 24px; }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title .icon { font-size: 16px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(232, 52, 42, 0.4);
+        }
+
+        .btn-ghost {
+            background: var(--surface2);
+            color: var(--text2);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        /* Queue Table */
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 12px 20px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 14px 20px;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(30, 45, 69, 0.5);
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        .url-cell {
+            color: var(--text2);
+            font-size: 12px;
+            max-width: 260px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .url-cell a { color: var(--blue); text-decoration: none; }
+        .url-cell a:hover { text-decoration: underline; }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .badge-done { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+        .badge-pending { background: rgba(71, 85, 105, 0.3); color: var(--text3); }
+        .badge-running { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+
+        /* Log Panel */
+        .log-panel {
+            background: #080c14;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            padding: 16px;
+            height: 340px;
+            overflow-y: auto;
+            line-height: 1.7;
+        }
+
+        .log-panel::-webkit-scrollbar { width: 4px; }
+        .log-panel::-webkit-scrollbar-track { background: transparent; }
+        .log-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+        .log-entry { display: flex; gap: 10px; }
+        .log-time { color: var(--text3); flex-shrink: 0; }
+        .log-info { color: #7dd3fc; }
+        .log-warn { color: var(--yellow); }
+        .log-error { color: #f87171; }
+        .log-success { color: var(--green); }
+
+        .log-empty {
+            color: var(--text3);
+            text-align: center;
+            padding: 40px 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* History */
+        .history-item {
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(30, 45, 69, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .history-item:last-child { border-bottom: none; }
+
+        .history-name {
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-meta {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 2px;
+        }
+
+        .history-count {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+
+        /* Stats value background-clip fix */
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 6px;
+            background: linear-gradient(135deg, var(--text), var(--text2));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 1100px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-body::-webkit-scrollbar { width: 6px; }
+        .modal-body::-webkit-scrollbar-track { background: transparent; }
+        .modal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        .player-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+        }
+
+        .stat-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--surface2);
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--blue);
+            min-width: 32px;
+            text-align: center;
+        }
+        .stat-badge.zero { color: var(--text3); opacity: 0.6; }
+
+        .retry-btn {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            color: var(--text3);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .retry-btn:hover:not(:disabled) { 
+            background: var(--accent); 
+            color: white; 
+            border-color: var(--accent);
+            transform: rotate(180deg);
+        }
+        .retry-btn.retrying { animation: spin 1s linear infinite; color: var(--yellow); pointer-events: none; }
+
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <div class="logo-icon">🏏</div>
+        <div>
+            <div class="logo-text">CricHeroes Importer</div>
+            <div class="logo-sub">Local Dashboard</div>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="status-pill" id="statusPill">
+            <div class="status-dot"></div>
+            <span id="statusText">Idle</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="triggerLogin()" id="loginBtn">🛡️ Refresh Session</button>
+        <button class="btn btn-ghost btn-sm" onclick="refreshAll()" id="refreshBtn">↻ Refresh</button>
+        <button class="btn btn-primary" id="runAllBtn" onclick="runAll()">▶ Run All</button>
+    </div>
+</header>
+
+<main class="main">
+    <div class="left-col">
+
+        <!-- Stats -->
+        <div class="stats-row" id="statsRow">
+            <div class="stat-card">
+                <div class="stat-label">Queue Size</div>
+                <div class="stat-value" id="statQueue">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Completed</div>
+                <div class="stat-value" id="statDone">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Players Synced</div>
+                <div class="stat-value" id="statPlayers">—</div>
+            </div>
+        </div>
+
+        <!-- Queue Table -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><span class="icon">📋</span> Scraping Queue</div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>League / Team</th>
+                            <th>Team URL</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queueBody">
+                        <tr><td colspan="4" class="loading">Loading queue...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Log Panel -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><span class="icon">📟</span> Live Logs</div>
+                <button class="btn btn-ghost btn-sm" onclick="clearLogs()">Clear</button>
+            </div>
+            <div class="log-panel" id="logPanel">
+                <div class="log-empty">Logs will appear here when a job runs...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="right-col">
+        <!-- History -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><span class="icon">📜</span> Extraction History</div>
+            </div>
+            <div id="historyList">
+                <div class="loading">Loading history...</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="card-title"><span class="icon">📊</span> <span id="modalTitle">League Data</span></div>
+            <button class="btn btn-ghost btn-sm" onclick="closeModal()">✕ Close</button>
+        </div>
+        <div class="modal-body">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">#</th>
+                            <th>Player</th>
+                            <th>Place</th>
+                            <th>Tags</th>
+                            <th>Batting</th>
+                            <th>Bowling</th>
+                            <th>Matches</th>
+                            <th>Runs</th>
+                            <th>Wickets</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let queue = [];
+    let history = [];
+    let completedUrls = new Set();
+    let logEmpty = true;
+    let isRunning = false;
+    let isLoginActive = false;
+
+    // --- SSE Connection ---
+    const evtSource = new EventSource('/api/logs');
+    evtSource.onmessage = (e) => {
+        const data = JSON.parse(e.data);
+        if (data.type === 'log') appendLog(data.level, data.text);
+        if (data.type === 'status') {
+            isRunning = data.running;
+            isLoginActive = !!data.loginActive;
+            updateStatusPill(data.running, data.job, data.loginActive);
+            if (!data.running && !data.loginActive) {
+                setTimeout(() => { syncData(); }, 1500);
+            }
+        }
+        if (data.type === 'done') {
+            markRowDone(data.leagueName);
+            loadHistory();
+        }
+        if (data.type === 'done_player') {
+            updatePlayerInModal(data.playerName, data.stats);
+        }
+    };
+
+    // --- Log Functions ---
+    function appendLog(level, text) {
+        const panel = document.getElementById('logPanel');
+        if (logEmpty) { panel.innerHTML = ''; logEmpty = false; }
+
+        const now = new Date().toLocaleTimeString('en-IN', { hour12: false });
+        const entry = document.createElement('div');
+        entry.className = 'log-entry fade-in';
+
+        const cls = text.includes('[SUCCESS]') || text.includes('[LOG]') ? 'log-success'
+                  : level === 'warn' ? 'log-warn'
+                  : level === 'error' ? 'log-error'
+                  : 'log-info';
+
+        entry.innerHTML = `<span class="log-time">${now}</span><span class="${cls}">${escHtml(text)}</span>`;
+        panel.appendChild(entry);
+        panel.scrollTop = panel.scrollHeight;
+    }
+
+    function clearLogs() {
+        document.getElementById('logPanel').innerHTML = '<div class="log-empty">Logs will appear here when a job runs...</div>';
+        logEmpty = true;
+    }
+
+    function escHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    // --- Status Pill ---
+    function updateStatusPill(running, job, loginActive) {
+        const pill = document.getElementById('statusPill');
+        const text = document.getElementById('statusText');
+        const runAllBtn = document.getElementById('runAllBtn');
+        const loginBtn = document.getElementById('loginBtn');
+
+        if (running || loginActive) {
+            pill.classList.add('running');
+            if (loginActive) {
+                text.textContent = 'Manual Login Active...';
+                loginBtn.disabled = true;
+                runAllBtn.disabled = true;
+            } else {
+                text.textContent = job ? `Running: ${job}` : 'Running...';
+                runAllBtn.disabled = true;
+                loginBtn.disabled = true;
+            }
+            document.querySelectorAll('.run-btn').forEach(b => b.disabled = true);
+        } else {
+            pill.classList.remove('running');
+            text.textContent = 'Idle';
+            runAllBtn.disabled = false;
+            loginBtn.disabled = false;
+            document.querySelectorAll('.run-btn').forEach(b => b.disabled = false);
+        }
+    }
+
+    // --- Queue ---
+    async function syncData() {
+        const statusText = document.getElementById('statusText');
+        if (isRunning) return; // Don't sync while a job is active to avoid visual jumps
+
+        try {
+            const [queueRes, historyRes] = await Promise.all([
+                fetch('/api/queue').then(r => r.json()),
+                fetch('/api/history').then(r => r.json())
+            ]);
+
+            if (queueRes.success) {
+                queue = queueRes.queue;
+                document.getElementById('statQueue').textContent = queue.length;
+            }
+
+            if (historyRes.success) {
+                history = historyRes.history; // Keep original order for lookup
+                completedUrls.clear();
+                history.forEach(h => { if (h.teamUrl) completedUrls.add(h.teamUrl); });
+                
+                // Update Stats
+                const totalPlayers = history.reduce((sum, h) => sum + (parseInt(h.playerCount) || 0), 0);
+                document.getElementById('statDone').textContent = history.length;
+                document.getElementById('statPlayers').textContent = totalPlayers;
+            }
+
+            renderQueue();
+            renderHistory([...history].reverse());
+            
+            if (!isRunning) document.getElementById('statusPill').classList.remove('running');
+
+        } catch (e) {
+            console.error('Sync failed', e);
+        }
+    }
+
+    function renderQueue() {
+        const tbody = document.getElementById('queueBody');
+        if (queue.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="loading">No rows found in Master Sheet.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = queue.map(row => {
+            // Find the MOST RECENT history entry for this specific league/team name
+            const lastSync = [...history].reverse().find(h => h.leagueName === row.leagueName);
+            
+            let statusBadge = `<span class="badge badge-pending">Pending</span>`;
+            
+            if (row.sheetExists) {
+                if (lastSync && lastSync.teamUrl !== row.teamUrl) {
+                    // Sheet exists, but it's for the WRONG team
+                    statusBadge = `<span class="badge badge-running" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">⚠ URL Changed</span>`;
+                } else {
+                    statusBadge = `<span class="badge badge-done">✓ Done</span>`;
+                }
+            } else {
+                // Sheet does not exist in client SS
+                statusBadge = `<span class="badge badge-pending">Data Missing</span>`;
+            }
+
+            // Optional: Auto-run logic could be added here if a toggle is active
+            // if (needsAutoRun && document.getElementById('autoRunToggle').checked) ...
+
+            let actionButton = '';
+            if (statusBadge.includes('Pending')) {
+                actionButton = `<button class="btn btn-ghost btn-sm run-btn" onclick="runOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>▶ Run</button>`;
+            } else {
+                actionButton = `
+                    <div style="display:flex; gap: 8px;">
+                        <button class="btn btn-ghost btn-sm run-btn" onclick="viewData('${row.targetId}', '${escHtml(row.leagueName)}')">👁 View</button>
+                        <button class="btn btn-ghost btn-sm run-btn" style="color: #ef4444;" onclick="redoOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>↻ Redo</button>
+                    </div>
+                `;
+            }
+
+            return `<tr id="row-${row.id}">
+                <td><strong>${escHtml(row.leagueName)}</strong></td>
+                <td class="url-cell"><a href="${row.teamUrl}" target="_blank">${row.teamUrl}</a></td>
+                <td>${statusBadge}</td>
+                <td>${actionButton}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderHistory(historyData) {
+        const list = document.getElementById('historyList');
+        if (!historyData || historyData.length === 0) {
+            list.innerHTML = '<div class="loading">No extractions logged yet.</div>';
+            return;
+        }
+
+        list.innerHTML = historyData.map(h => `
+            <div class="history-item fade-in">
+                <div style="overflow:hidden">
+                    <div class="history-name">${escHtml(h.leagueName)}</div>
+                    <div class="history-meta">${h.timestamp}</div>
+                </div>
+                <div class="history-count">${h.playerCount || 0}</div>
+            </div>
+        `).join('');
+    }
+
+    function markRowDone(leagueName) {
+        // Automatically re-sync stats after completion log
+        syncData();
+    }
+
+    // --- Actions ---
+    async function runOne(teamUrl, targetId, leagueName) {
+        if (isRunning) return;
+        clearLogs();
+        appendLog('info', `Starting job: ${leagueName}`);
+        updateStatusPill(true, leagueName);
+
+        await fetch('/api/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ teamUrl, targetId, leagueName, forceRedo: false })
+        });
+    }
+
+    async function redoOne(teamUrl, targetId, leagueName) {
+        if (isRunning) return;
+        const confirmed = confirm(`Are you sure you want to REDO the scrap for ${leagueName}? This will permanently delete the existing "CricHeroes_Players" sheet data and re-extract everything.`);
+        if (!confirmed) return;
+
+        clearLogs();
+        appendLog('warn', `Starting REDO job: ${leagueName}. Deleting old sheet...`);
+        updateStatusPill(true, `${leagueName} (REDO)`);
+
+        await fetch('/api/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ teamUrl, targetId, leagueName, forceRedo: true })
+        });
+    }
+
+    async function runAll() {
+        if (isRunning) return;
+        clearLogs();
+        appendLog('info', 'Starting full queue run...');
+        updateStatusPill(true, 'All Teams');
+
+        await fetch('/api/run-all', { method: 'POST' });
+    }
+
+    async function triggerLogin() {
+        if (isRunning || isLoginActive) return;
+        appendLog('info', 'Requesting Manual Login...');
+        const res = await fetch('/api/login', { method: 'POST' }).then(r => r.json());
+        if (!res.success) {
+            appendLog('error', res.error);
+        } else {
+            appendLog('info', 'Login window opened. Please solve the challenge and close the window.');
+        }
+    }
+
+    function refreshAll() {
+        syncData();
+    }
+
+    // --- Modal Logic ---
+    let currentModalTargetId = null;
+
+    async function viewData(targetId, leagueName) {
+        currentModalTargetId = targetId;
+        document.getElementById('modalTitle').textContent = `Data View: ${leagueName}`;
+        document.getElementById('modalTableBody').innerHTML = '<tr><td colspan="6" class="loading">Fetching data from Google Sheets...</td></tr>';
+        document.getElementById('modalOverlay').style.display = 'flex';
+
+        try {
+            const res = await fetch(`/api/data/${targetId}`).then(r => r.json());
+            if (res.success) {
+                renderModalData(res.data);
+            } else {
+                document.getElementById('modalTableBody').innerHTML = `<tr><td colspan="6" class="log-error" style="text-align:center">${res.error}</td></tr>`;
+            }
+        } catch (e) {
+            document.getElementById('modalTableBody').innerHTML = '<tr><td colspan="6" class="log-error">Failed to load data.</td></tr>';
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').style.display = 'none';
+        currentModalTargetId = null;
+    }
+
+    function renderModalData(data) {
+        const tbody = document.getElementById('modalTableBody');
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="loading">No data found in this sheet.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map((p, idx) => {
+            const pName = p.name || 'Unknown Player';
+            const safeId = pName.replace(/[^a-z0-9]/gi, '_');
+            const isZero = p.matches === '0' && p.runs === '0' && p.wickets === '0';
+            const statCls = v => (v === '0' || !v) ? 'stat-badge zero' : 'stat-badge';
+            
+            return `
+                <tr id="player-row-${safeId}">
+                    <td style="color: var(--text3); font-size: 11px;">${idx + 1}</td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${p.profile_pic || ''}" class="player-img" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(pName)}&background=1a2235&color=fff'">
+                            <div>
+                                <strong>${escHtml(pName)}</strong>
+                                <div style="font-size:10px; color:var(--text3); margin-top:2px;">${escHtml(p.role)}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="font-size:11px; color:var(--text2);">${escHtml(p.place)}</td>
+                    <td style="font-size:11px; color:var(--accent2); font-weight:600;">${escHtml(p.ch_tags)}</td>
+                    <td style="font-size:11px; color:var(--text2);">${escHtml(p.batting_style)}</td>
+                    <td style="font-size:11px; color:var(--text2);">${escHtml(p.bowling_style)}</td>
+                    <td><span class="${statCls(p.matches)}">${p.matches || '0'}</span></td>
+                    <td><span class="${statCls(p.runs)}">${p.runs || '0'}</span></td>
+                    <td><span class="${statCls(p.wickets)}">${p.wickets || '0'}</span></td>
+                    <td style="text-align:center">
+                        <button class="retry-btn" title="Retry this player" onclick="retryPlayer('${escHtml(pName)}', '${p.profile_url || ''}')" id="btn-retry-${safeId}">↻</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    async function retryPlayer(name, profileUrl) {
+        if (isRunning) return;
+        const btnId = `btn-retry-${name.replace(/[^a-z0-9]/gi, '_')}`;
+        const btn = document.getElementById(btnId);
+        btn.classList.add('retrying');
+        btn.disabled = true;
+
+        appendLog('warn', `Initiating manual retry for ${name}...`);
+
+        try {
+            await fetch('/api/scrape/player', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    targetId: currentModalTargetId,
+                    player: { name, profile_url: profileUrl }
+                })
+            });
+        } catch (e) {
+            appendLog('error', `Failed to initiate retry for ${name}`);
+            btn.classList.remove('retrying');
+            btn.disabled = false;
+        }
+    }
+
+    function updatePlayerInModal(name, stats) {
+        const rowId = `player-row-${name.replace(/[^a-z0-9]/gi, '_')}`;
+        const row = document.getElementById(rowId);
+        if (!row) return;
+
+        // Update badges
+        const badges = row.querySelectorAll('.stat-badge');
+        const vals = [stats.matches, stats.runs, stats.wickets];
+        badges.forEach((b, i) => {
+            b.textContent = vals[i];
+            b.className = (vals[i] === '0' || !vals[i]) ? 'stat-badge zero' : 'stat-badge';
+        });
+
+        // Reset button
+        const btnId = `btn-retry-${name.replace(/[^a-z0-9]/gi, '_')}`;
+        const btn = document.getElementById(btnId);
+        if (btn) {
+            btn.classList.remove('retrying');
+            btn.disabled = false;
+        }
+
+        // Visual flash success
+        row.style.background = 'rgba(34, 197, 94, 0.1)';
+        setTimeout(() => { row.style.background = ''; }, 2000);
+    }
+
+    // --- Init ---
+    syncData();
+    setInterval(syncData, 15000); // Polling every 15 seconds
+</script>
+</body>
+</html>

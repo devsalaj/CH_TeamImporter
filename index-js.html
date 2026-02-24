@@ -1,0 +1,86 @@
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnImport = document.getElementById('btn-import');
+    const btnSave = document.getElementById('btn-save-to-sheet');
+    const btnClear = document.getElementById('btn-clear');
+    const teamUrlInput = document.getElementById('team-url');
+    const importStatus = document.getElementById('import-status');
+    const resultsContainer = document.getElementById('results-container');
+    const playerList = document.getElementById('player-list');
+    const statusText = document.getElementById('status-text');
+
+    btnImport.addEventListener('click', () => {
+      const url = teamUrlInput.value.trim();
+      if (!url) {
+        alert('Please enter a team URL');
+        return;
+      }
+
+      // Show status
+      importStatus.classList.remove('hidden');
+      resultsContainer.classList.add('hidden');
+      statusText.innerText = 'Initializing scraper...';
+      btnImport.disabled = true;
+
+      // Note: This calls the server logic which would typically call a hosted version of our scraper
+      google.script.run
+        .withSuccessHandler((players) => {
+          if (players && !players.error) {
+            state.players = players;
+            displayPlayers(players);
+            statusText.innerText = `Import successful! Found ${players.length} players.`;
+            resultsContainer.classList.remove('hidden');
+          } else {
+            statusText.innerText = 'Scraping failed: ' + (players.error || 'Unknown error');
+            alert('Scraping failed. Note: Direct scraping from GAS might be blocked by Cloudflare. Run the scraper.js locally as a workaround.');
+          }
+          btnImport.disabled = false;
+        })
+        .withFailureHandler((err) => {
+          statusText.innerText = 'Error: ' + err.message;
+          btnImport.disabled = false;
+        })
+        .processTeamImport(url);
+    });
+
+    btnSave.addEventListener('click', () => {
+      if (state.players.length === 0) return;
+      
+      btnSave.disabled = true;
+      google.script.run
+        .withSuccessHandler((msg) => {
+          alert('Saved successfully!');
+          btnSave.disabled = false;
+        })
+        .withFailureHandler((err) => {
+          alert('Save failed: ' + err.message);
+          btnSave.disabled = false;
+        })
+        .savePlayersToSheet(state.players);
+    });
+
+    btnClear.addEventListener('click', () => {
+      state.players = [];
+      playerList.innerHTML = '';
+      resultsContainer.classList.add('hidden');
+      importStatus.classList.add('hidden');
+      teamUrlInput.value = '';
+    });
+
+    function displayPlayers(players) {
+      playerList.innerHTML = '';
+      players.forEach(player => {
+        const div = document.createElement('div');
+        div.className = 'player-card';
+        div.innerHTML = `
+          <img src="${player.profile_pic || 'https://via.placeholder.com/64'}" alt="${player.name}">
+          <div class="player-info">
+            <h4>${player.name}</h4>
+            <p>${player.role}</p>
+          </div>
+        `;
+        playerList.appendChild(div);
+      });
+    }
+  });
+</script>

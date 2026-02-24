@@ -1,0 +1,5 @@
+node_modules/
+chrome-data/
+service-account.json
+*.log
+*.png

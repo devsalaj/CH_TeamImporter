@@ -1,0 +1,129 @@
+<style>
+  :root {
+    --primary: #8ab4f8;
+    --on-primary: #003061;
+    --primary-container: #004a77;
+    --on-primary-container: #c2e7ff;
+    --secondary: #bac8db;
+    --on-secondary: #243140;
+    --secondary-container: #3a4857;
+    --on-secondary-container: #d6e4f7;
+    --background: #1a1c1e;
+    --on-background: #e2e2e6;
+    --surface: #1a1c1e;
+    --on-surface: #e2e2e6;
+    --surface-variant: #41474d;
+    --on-surface-variant: #c1c7ce;
+    --outline: #8b9198;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Google Sans', Roboto, sans-serif;
+    background-color: var(--background);
+    color: var(--on-background);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .app-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .card {
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container);
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 32px;
+    color: var(--primary);
+  }
+
+  .input-group {
+    margin-bottom: 24px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--outline);
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  button {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  button:hover {
+    opacity: 0.8;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* List styles */
+  .player-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .player-card {
+    background-color: var(--surface-variant);
+    color: var(--on-surface-variant);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .player-card img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .player-info h4 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .player-info p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+</style>
