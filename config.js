@@ -15,5 +15,6 @@ module.exports = {
 
     // --- System Chrome Integration ---
     // Use your actual Chrome binary to bypass bot detection
-    CHROME_EXECUTABLE: '/usr/bin/google-chrome'
+    // Defaulting to null if not found to let puppeteer handle it
+    CHROME_EXECUTABLE: process.env.CHROME_PATH || '/usr/bin/google-chrome'
 };

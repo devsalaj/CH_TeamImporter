@@ -21,9 +21,18 @@ class CricHeroesScraper {
             }
         });
 
+        const executablePath = config.CHROME_EXECUTABLE && fs.existsSync(config.CHROME_EXECUTABLE)
+            ? config.CHROME_EXECUTABLE
+            : undefined;
+
+        if (config.CHROME_EXECUTABLE && !executablePath) {
+            console.warn(`⚠️ Warning: Configured Chrome path not found: ${config.CHROME_EXECUTABLE}`);
+            console.warn(`Falling back to default Puppeteer browser.`);
+        }
+
         this.browser = await puppeteer.launch({
             headless: false,
-            executablePath: config.CHROME_EXECUTABLE,
+            executablePath: executablePath,
             userDataDir: userDataDir,
             args: [
                 '--start-maximized',
