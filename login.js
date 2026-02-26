@@ -8,6 +8,19 @@ async function runLogin() {
     console.log("Launching browser...");
 
     const userDataDir = path.join(__dirname, 'chrome-data');
+
+    // --- Added: Cleanup stale lockfiles if they exist ---
+    const fs = require('fs');
+    const lockFiles = ['SingletonLock', 'SingletonCookie', 'SingletonSocket', 'lockfile'];
+    lockFiles.forEach(file => {
+        const lockPath = path.join(userDataDir, file);
+        try {
+            fs.rmSync(lockPath, { force: true });
+        } catch (e) {
+            // Ignore errors
+        }
+    });
+
     let browser;
     try {
         browser = await puppeteer.launch({

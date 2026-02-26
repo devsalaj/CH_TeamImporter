@@ -129,12 +129,12 @@ app.post('/api/run', async (req, res) => {
     try {
         await scraper.init();
         patchedLog(`--- Starting: ${leagueName} (${teamUrl}) ---`);
-        const players = await scraper.scrapeTeamMembers(teamUrl, targetId, forceRedo);
-        if (players) {
+        const result = await scraper.scrapeTeamMembers(teamUrl, targetId, forceRedo);
+        if (result && result.total > 0) {
             // Note: Batch sync happened inside scraper. 
             // We just log the completion and notify UI.
-            await workspace.logExtractionComplete(leagueName, teamUrl, players.length);
-            broadcast('done', { leagueName, playerCount: players.length });
+            await workspace.logExtractionComplete(leagueName, teamUrl, result.total);
+            broadcast('done', { leagueName, playerCount: result.total });
         } else {
             patchedWarn(`No players found for ${teamUrl}`);
             broadcast('done', { leagueName, playerCount: 0 });
@@ -258,10 +258,10 @@ app.post('/api/run-all', async (req, res) => {
             patchedLog(`--- Starting: ${leagueName} ---`);
 
             try {
-                const players = await scraper.scrapeTeamMembers(teamUrl, targetId);
-                if (players) {
-                    await workspace.logExtractionComplete(leagueName, teamUrl, players.length);
-                    broadcast('done', { leagueName, playerCount: players.length });
+                const result = await scraper.scrapeTeamMembers(teamUrl, targetId);
+                if (result && result.total > 0) {
+                    await workspace.logExtractionComplete(leagueName, teamUrl, result.total);
+                    broadcast('done', { leagueName, playerCount: result.total });
                 }
             } catch (e) {
                 patchedError(`Error on ${leagueName}: ${e.message}`);

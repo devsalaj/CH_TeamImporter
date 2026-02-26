@@ -1,5 +1,6 @@
 node_modules/
 chrome-data/
-service-account.json
 *.log
 *.png
+service-account.json
+.DS_Store

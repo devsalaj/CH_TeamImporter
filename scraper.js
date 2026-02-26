@@ -9,6 +9,18 @@ class CricHeroesScraper {
     async init() {
         console.log("Launching browser (Legacy Stealth Mode)...");
         const userDataDir = path.join(__dirname, 'chrome-data');
+
+        // --- Added: Cleanup stale lockfiles if they exist ---
+        const lockFiles = ['SingletonLock', 'SingletonCookie', 'SingletonSocket', 'lockfile'];
+        lockFiles.forEach(file => {
+            const lockPath = path.join(userDataDir, file);
+            try {
+                fs.rmSync(lockPath, { force: true });
+            } catch (e) {
+                // Ignore errors
+            }
+        });
+
         this.browser = await puppeteer.launch({
             headless: false,
             executablePath: config.CHROME_EXECUTABLE,
@@ -260,8 +272,18 @@ class CricHeroesScraper {
 
             // Deduplicate and filter already synced
             const seen = new Set();
+            const extractId = (url) => {
+                if (!url) return null;
+                const parts = url.split('/player-profile/');
+                return parts.length > 1 ? parts[1].replace(/\/+$/, '').split('?')[0] : url;
+            };
+
+            const normalizedSyncedIds = syncedUrls.map(extractId).filter(Boolean);
+
             const uniquePlayers = playersList.filter(p => {
-                const isSynced = syncedUrls.includes(p.profile_url);
+                if (!p.profile_url) return false;
+                const normalizedProfileId = extractId(p.profile_url);
+                const isSynced = normalizedSyncedIds.includes(normalizedProfileId);
                 if (p.name && !seen.has(p.name) && p.profile_url && !isSynced) {
                     seen.add(p.name);
                     return true;
@@ -270,11 +292,11 @@ class CricHeroesScraper {
             });
 
             if (uniquePlayers.length === 0) {
-                console.log(`✨ All team members are already up to date!`);
-                return [];
+                console.log(`✨ All team members are already up to date! (Total: ${syncedUrls.length})`);
+                return { scraped: [], total: syncedUrls.length };
             }
 
-            console.log(`Found ${uniquePlayers.length} new members to scrape. Starting batches...`);
+            console.log(`Found ${syncedUrls.length} existing players. Scraping ${uniquePlayers.length} new players. Starting batches...`);
 
             // Initialize sheet headers if needed
             if (targetId) await workspace.ensureSheetInitialized(targetId);
@@ -307,7 +329,7 @@ class CricHeroesScraper {
                     await new Promise(r => setTimeout(r, 15000));
                 }
             }
-            return detailedPlayers;
+            return { scraped: detailedPlayers, total: syncedUrls.length + uniquePlayers.length };
         } finally {
             await page.close();
         }
@@ -418,7 +440,7 @@ class GoogleWorkspaceManager {
         try {
             const response = await this.sheets.spreadsheets.values.get({
                 spreadsheetId,
-                range: `${sheetName}!I:I`, // Profile URL is Column I
+                range: `${sheetName}!J:J`, // Profile URL is Column J
             });
             const rows = response.data.values || [];
             // Skip header and return URLs
@@ -459,7 +481,7 @@ class GoogleWorkspaceManager {
 
     async ensureSheetInitialized(spreadsheetId) {
         const sheetName = 'CricHeroes_Players';
-        const headers = [["Name", "CH Tags", "Batting Style", "Bowling Style", "Place", "Role", "Matches", "Runs", "Wickets", "Profile URL", "Profile Pic"]];
+        const headers = [["Name", "CH Tags", "Batting Style", "Bowling Style", "Place", "Role", "Matches", "Runs", "Wickets", "Profile URL", "Profile Pic", "Team Levels"]];
         try {
             const ss = await this.sheets.spreadsheets.get({ spreadsheetId });
             const existingSheet = ss.data.sheets.find(s => s.properties.title === sheetName);
@@ -653,10 +675,9 @@ async function runAutomation() {
                 targetFolderId = await workspace.getOrCreateFolder(folderName);
             }
 
-            const players = await scraper.scrapeTeamMembers(teamUrl, targetId);
-            if (players && players.length > 0) {
-                // await workspace.updateTargetSheet(targetId, players); // Already synced in batches inside scraper
-                await workspace.logExtractionComplete(leagueName, teamUrl, players.length);
+            const result = await scraper.scrapeTeamMembers(teamUrl, targetId);
+            if (result && result.total > 0) {
+                await workspace.logExtractionComplete(leagueName, teamUrl, result.total);
             } else {
                 console.warn(`No players found for ${teamUrl}`);
             }

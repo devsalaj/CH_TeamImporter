@@ -721,6 +721,7 @@
                 actionButton = `
                     <div style="display:flex; gap: 8px;">
                         <button class="btn btn-ghost btn-sm run-btn" onclick="viewData('${row.targetId}', '${escHtml(row.leagueName)}')">👁 View</button>
+                        <button class="btn btn-ghost btn-sm run-btn" style="color: #10b981;" onclick="runOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>➕ Check New</button>
                         <button class="btn btn-ghost btn-sm run-btn" style="color: #ef4444;" onclick="redoOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>↻ Redo</button>
                     </div>
                 `;
