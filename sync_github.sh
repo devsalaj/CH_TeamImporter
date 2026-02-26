@@ -17,24 +17,31 @@ if [ -z "$REMOTE_URL" ]; then
   exit 1
 fi
 
-# 3. Check for changes
-if [[ -z $(git status -s) ]]; then
-  echo "No changes to sync. Everything is up to date."
-  exit 0
+# 3. Stage and Commit if there are changes
+if [[ -n $(git status -s) ]]; then
+  echo "Changes detected. Committing..."
+  git add .
+  TIMESTAMP=$(date +"%Y-%m-%d %H:%M:%S")
+  git commit -m "Auto-backup: $TIMESTAMP"
+else
+  echo "No new changes to commit."
 fi
 
-# 4. Sync
-git add .
-TIMESTAMP=$(date +"%Y-%m-%d %H:%M:%S")
-git commit -m "Auto-backup: $TIMESTAMP"
-
+# 4. Push (checks if remote is ahead/behind)
 CURRENT_BRANCH=$(git branch --show-current)
-echo "Pushing changes to GitHub ($REMOTE_URL) on branch $CURRENT_BRANCH..."
-git push origin "$CURRENT_BRANCH"
+echo "Checking for unpushed commits to GitHub ($REMOTE_URL) on branch $CURRENT_BRANCH..."
 
-if [ $? -eq 0 ]; then
-  echo "Successfully synced to GitHub!"
+# Check if we need to push
+UPSTREAM=$(git rev-parse --abbrev-ref --symbolic-full-name @{u} 2>/dev/null)
+if [ -z "$UPSTREAM" ] || [ -n "$(git log $UPSTREAM..HEAD 2>/dev/null)" ]; then
+  echo "Pushing changes..."
+  git push origin "$CURRENT_BRANCH"
+  if [ $? -eq 0 ]; then
+    echo "Successfully synced to GitHub!"
+  else
+    echo "Error: Failed to push to GitHub. Please check your connection and authentication."
+    exit 1
+  fi
 else
-  echo "Error: Failed to push to GitHub. Please check your connection and authentication."
-  exit 1
+  echo "Everything is already synced with GitHub."
 fi
