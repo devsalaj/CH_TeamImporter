@@ -97,7 +97,7 @@ class CricHeroesScraper {
         const maxRetries = 2; // Increased to allow for more patience on zeros
         let attempt = 0;
         let success = false;
-        let stats = { matches: '0', runs: '0', wickets: '0' };
+        let stats = { ...player, matches: '0', runs: '0', wickets: '0' };
 
         while (attempt <= maxRetries && !success) {
             if (attempt > 0) console.log(` [RETRY ${attempt}] Re-fetching stats for ${player.name} (Previous attempt had 0 stats or failed)...`);
@@ -164,7 +164,11 @@ class CricHeroesScraper {
                     const bowlingEl = document.querySelector('.sc-a68590c1-8.STSfp');
                     if (bowlingEl) data.bowling_style = bowlingEl.innerText.trim();
 
-                    // 4. Overwrite Name if needed (though we usually have it from the link)
+                    // 4. Profile Picture: Specific class or tag
+                    const imgEl = document.querySelector('.sc-a68590c1-3.eZREfD img');
+                    if (imgEl) data.profile_pic = imgEl.src;
+
+                    // 5. Overwrite Name if needed (though we usually have it from the link)
                     const nameContainer = document.querySelector('.sc-a68590c1-5.cysdYv');
                     if (nameContainer) {
                         const firstSpan = nameContainer.querySelector('span');
@@ -175,7 +179,7 @@ class CricHeroesScraper {
                 });
 
                 if (result) {
-                    stats = result;
+                    stats = { ...player, ...result };
                     // SUCCESS condition: result is not null AND at least one stat is non-zero
                     // We only "accept" all-zeros on the final attempt
                     const isAllZero = stats.matches === '0' && stats.runs === '0' && stats.wickets === '0';
@@ -190,17 +194,17 @@ class CricHeroesScraper {
                         console.warn(` [WARN] All-zero stats detected for ${player.name}, retrying...`);
                     }
                 } else {
-                    console.warn(` [WARN] No stat elements found for ${player.name} on attempt ${attempt + 1}`);
+                    console.warn(` [WARN] No stat elements found for ${player.name} on attempt ${attempt + 1}, retrying...`);
                 }
             } catch (e) {
-                console.error(` [ERROR] Attempt ${attempt + 1} failed for ${player.name}:`, e.message);
+                console.error(` [ERROR] Scraping stats for ${player.name} (Attempt ${attempt + 1}) failed: ${e.message}`);
             } finally {
                 await page.close();
+                attempt++;
             }
-            attempt++;
         }
 
-        return { ...player, ...stats };
+        return stats;
     }
 
     async scrapeTeamMembers(teamUrl, targetId, forceRedo = false) {
@@ -611,9 +615,9 @@ class GoogleWorkspaceManager {
                 return;
             }
 
-            // Update CH Tags (B), Batting (C), Bowling (D), Place (E), Role (F), Matches (G), Runs (H), Wickets (I)
+            // Update CH Tags (B), Batting (C), Bowling (D), Place (E), Role (F), Matches (G), Runs (H), Wickets (I), Profile URL (J), Profile Pic (K)
             // rowIndex is 0-based, Sheets is 1-based
-            const range = `${sheetName}!B${rowIndex + 1}:I${rowIndex + 1}`;
+            const range = `${sheetName}!B${rowIndex + 1}:K${rowIndex + 1}`;
             const values = [[
                 player.tags || '',
                 player.batting_style || '',
@@ -622,8 +626,12 @@ class GoogleWorkspaceManager {
                 player.team_role || 'Player',
                 player.matches || '0',
                 player.runs || '0',
-                player.wickets || '0'
+                player.wickets || '0',
+                player.profile_url || '',
+                player.profile_pic || ''
             ]];
+
+            console.log(`[DEBUG] Final payload for ${player.name}:`, JSON.stringify(values[0]));
 
             await this.sheets.spreadsheets.values.update({
                 spreadsheetId,

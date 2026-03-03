@@ -165,10 +165,13 @@ app.get('/api/data/:spreadsheetId', async (req, res) => {
         if (rows.length === 0) return res.json({ success: true, data: [] });
 
         const headers = rows[0];
+        console.log("DEBUG: HEADERS ->", headers);
+        console.log("DEBUG: FIRST ROW ->", rows[1]);
         const data = rows.slice(1).map(row => {
             const obj = {};
             headers.forEach((h, i) => {
-                const key = h.toLowerCase().replace(/ /g, '_');
+                let key = h.toLowerCase().replace(/ /g, '_');
+                if (key === 'cric_hero_name') key = 'name'; // Fix header mismatch
                 obj[key] = row[i] || '';
             });
             return obj;
@@ -208,6 +211,7 @@ app.post('/api/scrape/player', async (req, res) => {
         const updatedPlayer = await scraper.scrapePlayerStats(player);
 
         patchedLog(`Updating stats for ${player.name} in Sheets...`);
+        console.log("[DEBUG] Updated Player Object ->", JSON.stringify(updatedPlayer));
         await workspace.updateSinglePlayerStat(targetId, updatedPlayer);
 
         broadcast('done_player', { playerName: player.name, stats: updatedPlayer });

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,7 +24,11 @@
             --radius: 12px;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -111,8 +116,17 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(0.8); }
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(0.8);
+            }
         }
 
         /* Main Layout */
@@ -125,8 +139,17 @@
             gap: 24px;
         }
 
-        .left-col { display: flex; flex-direction: column; gap: 24px; }
-        .right-col { display: flex; flex-direction: column; gap: 24px; }
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
 
         /* Cards */
         .card {
@@ -152,7 +175,9 @@
             gap: 8px;
         }
 
-        .card-title .icon { font-size: 16px; }
+        .card-title .icon {
+            font-size: 16px;
+        }
 
         /* Buttons */
         .btn {
@@ -169,7 +194,10 @@
             font-family: 'Inter', sans-serif;
         }
 
-        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
 
         .btn-primary {
             background: linear-gradient(135deg, var(--accent), var(--accent2));
@@ -199,7 +227,9 @@
         }
 
         /* Queue Table */
-        .table-wrap { overflow-x: auto; }
+        .table-wrap {
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
@@ -224,9 +254,13 @@
             vertical-align: middle;
         }
 
-        tr:last-child td { border-bottom: none; }
+        tr:last-child td {
+            border-bottom: none;
+        }
 
-        tr:hover td { background: rgba(255,255,255,0.02); }
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
 
         .url-cell {
             color: var(--text2);
@@ -237,8 +271,14 @@
             white-space: nowrap;
         }
 
-        .url-cell a { color: var(--blue); text-decoration: none; }
-        .url-cell a:hover { text-decoration: underline; }
+        .url-cell a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .url-cell a:hover {
+            text-decoration: underline;
+        }
 
         /* Badges */
         .badge {
@@ -251,9 +291,20 @@
             font-weight: 500;
         }
 
-        .badge-done { background: rgba(34, 197, 94, 0.15); color: var(--green); }
-        .badge-pending { background: rgba(71, 85, 105, 0.3); color: var(--text3); }
-        .badge-running { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+        .badge-done {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--green);
+        }
+
+        .badge-pending {
+            background: rgba(71, 85, 105, 0.3);
+            color: var(--text3);
+        }
+
+        .badge-running {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--blue);
+        }
 
         /* Log Panel */
         .log-panel {
@@ -266,16 +317,44 @@
             line-height: 1.7;
         }
 
-        .log-panel::-webkit-scrollbar { width: 4px; }
-        .log-panel::-webkit-scrollbar-track { background: transparent; }
-        .log-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+        .log-panel::-webkit-scrollbar {
+            width: 4px;
+        }
 
-        .log-entry { display: flex; gap: 10px; }
-        .log-time { color: var(--text3); flex-shrink: 0; }
-        .log-info { color: #7dd3fc; }
-        .log-warn { color: var(--yellow); }
-        .log-error { color: #f87171; }
-        .log-success { color: var(--green); }
+        .log-panel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .log-panel::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        .log-entry {
+            display: flex;
+            gap: 10px;
+        }
+
+        .log-time {
+            color: var(--text3);
+            flex-shrink: 0;
+        }
+
+        .log-info {
+            color: #7dd3fc;
+        }
+
+        .log-warn {
+            color: var(--yellow);
+        }
+
+        .log-error {
+            color: #f87171;
+        }
+
+        .log-success {
+            color: var(--green);
+        }
 
         .log-empty {
             color: var(--text3);
@@ -294,7 +373,9 @@
             gap: 12px;
         }
 
-        .history-item:last-child { border-bottom: none; }
+        .history-item:last-child {
+            border-bottom: none;
+        }
 
         .history-name {
             font-size: 13px;
@@ -353,8 +434,11 @@
         /* Modal */
         .modal-overlay {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.8);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(8px);
             z-index: 1000;
             display: none;
@@ -372,7 +456,7 @@
             max-height: 90vh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             animation: fadeIn 0.3s ease forwards;
         }
 
@@ -390,9 +474,18 @@
             flex: 1;
         }
 
-        .modal-body::-webkit-scrollbar { width: 6px; }
-        .modal-body::-webkit-scrollbar-track { background: transparent; }
-        .modal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
 
         .player-img {
             width: 32px;
@@ -415,7 +508,11 @@
             min-width: 32px;
             text-align: center;
         }
-        .stat-badge.zero { color: var(--text3); opacity: 0.6; }
+
+        .stat-badge.zero {
+            color: var(--text3);
+            opacity: 0.6;
+        }
 
         .retry-btn {
             background: var(--surface2);
@@ -431,319 +528,341 @@
             justify-content: center;
             margin: 0 auto;
         }
-        .retry-btn:hover:not(:disabled) { 
-            background: var(--accent); 
-            color: white; 
+
+        .retry-btn:hover:not(:disabled) {
+            background: var(--accent);
+            color: white;
             border-color: var(--accent);
             transform: rotate(180deg);
         }
-        .retry-btn.retrying { animation: spin 1s linear infinite; color: var(--yellow); pointer-events: none; }
 
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .retry-btn.retrying {
+            animation: spin 1s linear infinite;
+            color: var(--yellow);
+            pointer-events: none;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
     </style>
 </head>
+
 <body>
 
-<header class="header">
-    <div class="logo">
-        <div class="logo-icon">🏏</div>
-        <div>
-            <div class="logo-text">CricHeroes Importer</div>
-            <div class="logo-sub">Local Dashboard</div>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🏏</div>
+            <div>
+                <div class="logo-text">CricHeroes Importer</div>
+                <div class="logo-sub">Local Dashboard</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="status-pill" id="statusPill">
+                <div class="status-dot"></div>
+                <span id="statusText">Idle</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="triggerLogin()" id="loginBtn">🛡️ Refresh Session</button>
+            <button class="btn btn-ghost btn-sm" onclick="refreshAll()" id="refreshBtn">↻ Refresh</button>
+            <button class="btn btn-primary" id="runAllBtn" onclick="runAll()">▶ Run All</button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="left-col">
+
+            <!-- Stats -->
+            <div class="stats-row" id="statsRow">
+                <div class="stat-card">
+                    <div class="stat-label">Queue Size</div>
+                    <div class="stat-value" id="statQueue">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="statDone">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Players Synced</div>
+                    <div class="stat-value" id="statPlayers">—</div>
+                </div>
+            </div>
+
+            <!-- Queue Table -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="icon">📋</span> Scraping Queue</div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>League / Team</th>
+                                <th>Team URL</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queueBody">
+                            <tr>
+                                <td colspan="4" class="loading">Loading queue...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Log Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="icon">📟</span> Live Logs</div>
+                    <button class="btn btn-ghost btn-sm" onclick="clearLogs()">Clear</button>
+                </div>
+                <div class="log-panel" id="logPanel">
+                    <div class="log-empty">Logs will appear here when a job runs...</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="right-col">
+            <!-- History -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="icon">📜</span> Extraction History</div>
+                </div>
+                <div id="historyList">
+                    <div class="loading">Loading history...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="card-title"><span class="icon">📊</span> <span id="modalTitle">League Data</span></div>
+                <div style="display:flex; gap: 10px; align-items:center;">
+                    <input type="text" id="modalSearchInput" placeholder="Search players..."
+                        style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 13px; outline: none; width: 200px;"
+                        oninput="filterModalData()">
+                    <button class="btn btn-ghost btn-sm" onclick="closeModal()">✕ Close</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">#</th>
+                                <th>Player</th>
+                                <th>Place</th>
+                                <th>Tags</th>
+                                <th>Batting</th>
+                                <th>Bowling</th>
+                                <th>Matches</th>
+                                <th>Runs</th>
+                                <th>Wickets</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalTableBody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="header-right">
-        <div class="status-pill" id="statusPill">
-            <div class="status-dot"></div>
-            <span id="statusText">Idle</span>
-        </div>
-        <button class="btn btn-ghost btn-sm" onclick="triggerLogin()" id="loginBtn">🛡️ Refresh Session</button>
-        <button class="btn btn-ghost btn-sm" onclick="refreshAll()" id="refreshBtn">↻ Refresh</button>
-        <button class="btn btn-primary" id="runAllBtn" onclick="runAll()">▶ Run All</button>
-    </div>
-</header>
 
-<main class="main">
-    <div class="left-col">
+    <script>
+        let queue = [];
+        let history = [];
+        let completedUrls = new Set();
+        let logEmpty = true;
+        let isRunning = false;
+        let isLoginActive = false;
 
-        <!-- Stats -->
-        <div class="stats-row" id="statsRow">
-            <div class="stat-card">
-                <div class="stat-label">Queue Size</div>
-                <div class="stat-value" id="statQueue">—</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Completed</div>
-                <div class="stat-value" id="statDone">—</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Players Synced</div>
-                <div class="stat-value" id="statPlayers">—</div>
-            </div>
-        </div>
-
-        <!-- Queue Table -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title"><span class="icon">📋</span> Scraping Queue</div>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>League / Team</th>
-                            <th>Team URL</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="queueBody">
-                        <tr><td colspan="4" class="loading">Loading queue...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Log Panel -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title"><span class="icon">📟</span> Live Logs</div>
-                <button class="btn btn-ghost btn-sm" onclick="clearLogs()">Clear</button>
-            </div>
-            <div class="log-panel" id="logPanel">
-                <div class="log-empty">Logs will appear here when a job runs...</div>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="right-col">
-        <!-- History -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title"><span class="icon">📜</span> Extraction History</div>
-            </div>
-            <div id="historyList">
-                <div class="loading">Loading history...</div>
-            </div>
-        </div>
-    </div>
-</main>
-
-<div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-        <div class="modal-header">
-            <div class="card-title"><span class="icon">📊</span> <span id="modalTitle">League Data</span></div>
-            <button class="btn btn-ghost btn-sm" onclick="closeModal()">✕ Close</button>
-        </div>
-        <div class="modal-body">
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width: 40px;">#</th>
-                            <th>Player</th>
-                            <th>Place</th>
-                            <th>Tags</th>
-                            <th>Batting</th>
-                            <th>Bowling</th>
-                            <th>Matches</th>
-                            <th>Runs</th>
-                            <th>Wickets</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="modalTableBody">
-                        <!-- Loaded dynamically -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-    let queue = [];
-    let history = [];
-    let completedUrls = new Set();
-    let logEmpty = true;
-    let isRunning = false;
-    let isLoginActive = false;
-
-    // --- SSE Connection ---
-    const evtSource = new EventSource('/api/logs');
-    evtSource.onmessage = (e) => {
-        const data = JSON.parse(e.data);
-        if (data.type === 'log') appendLog(data.level, data.text);
-        if (data.type === 'status') {
-            isRunning = data.running;
-            isLoginActive = !!data.loginActive;
-            updateStatusPill(data.running, data.job, data.loginActive);
-            if (!data.running && !data.loginActive) {
-                setTimeout(() => { syncData(); }, 1500);
-            }
-        }
-        if (data.type === 'done') {
-            markRowDone(data.leagueName);
-            loadHistory();
-        }
-        if (data.type === 'done_player') {
-            updatePlayerInModal(data.playerName, data.stats);
-        }
-    };
-
-    // --- Log Functions ---
-    function appendLog(level, text) {
-        const panel = document.getElementById('logPanel');
-        if (logEmpty) { panel.innerHTML = ''; logEmpty = false; }
-
-        const now = new Date().toLocaleTimeString('en-IN', { hour12: false });
-        const entry = document.createElement('div');
-        entry.className = 'log-entry fade-in';
-
-        const cls = text.includes('[SUCCESS]') || text.includes('[LOG]') ? 'log-success'
-                  : level === 'warn' ? 'log-warn'
-                  : level === 'error' ? 'log-error'
-                  : 'log-info';
-
-        entry.innerHTML = `<span class="log-time">${now}</span><span class="${cls}">${escHtml(text)}</span>`;
-        panel.appendChild(entry);
-        panel.scrollTop = panel.scrollHeight;
-    }
-
-    function clearLogs() {
-        document.getElementById('logPanel').innerHTML = '<div class="log-empty">Logs will appear here when a job runs...</div>';
-        logEmpty = true;
-    }
-
-    function escHtml(str) {
-        if (!str) return '';
-        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    }
-
-    // --- Status Pill ---
-    function updateStatusPill(running, job, loginActive) {
-        const pill = document.getElementById('statusPill');
-        const text = document.getElementById('statusText');
-        const runAllBtn = document.getElementById('runAllBtn');
-        const loginBtn = document.getElementById('loginBtn');
-
-        if (running || loginActive) {
-            pill.classList.add('running');
-            if (loginActive) {
-                text.textContent = 'Manual Login Active...';
-                loginBtn.disabled = true;
-                runAllBtn.disabled = true;
-            } else {
-                text.textContent = job ? `Running: ${job}` : 'Running...';
-                runAllBtn.disabled = true;
-                loginBtn.disabled = true;
-            }
-            document.querySelectorAll('.run-btn').forEach(b => b.disabled = true);
-        } else {
-            pill.classList.remove('running');
-            text.textContent = 'Idle';
-            runAllBtn.disabled = false;
-            loginBtn.disabled = false;
-            document.querySelectorAll('.run-btn').forEach(b => b.disabled = false);
-        }
-    }
-
-    // --- Queue ---
-    async function syncData() {
-        const statusText = document.getElementById('statusText');
-        if (isRunning) return; // Don't sync while a job is active to avoid visual jumps
-
-        try {
-            const [queueRes, historyRes] = await Promise.all([
-                fetch('/api/queue').then(r => r.json()),
-                fetch('/api/history').then(r => r.json())
-            ]);
-
-            if (queueRes.success) {
-                queue = queueRes.queue;
-                document.getElementById('statQueue').textContent = queue.length;
-            }
-
-            if (historyRes.success) {
-                history = historyRes.history; // Keep original order for lookup
-                completedUrls.clear();
-                history.forEach(h => { if (h.teamUrl) completedUrls.add(h.teamUrl); });
-                
-                // Update Stats
-                const totalPlayers = history.reduce((sum, h) => sum + (parseInt(h.playerCount) || 0), 0);
-                document.getElementById('statDone').textContent = history.length;
-                document.getElementById('statPlayers').textContent = totalPlayers;
-            }
-
-            renderQueue();
-            renderHistory([...history].reverse());
-            
-            if (!isRunning) document.getElementById('statusPill').classList.remove('running');
-
-        } catch (e) {
-            console.error('Sync failed', e);
-        }
-    }
-
-    function renderQueue() {
-        const tbody = document.getElementById('queueBody');
-        if (queue.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" class="loading">No rows found in Master Sheet.</td></tr>';
-            return;
-        }
-
-        tbody.innerHTML = queue.map(row => {
-            // Find the MOST RECENT history entry for this specific league/team name
-            const lastSync = [...history].reverse().find(h => h.leagueName === row.leagueName);
-            
-            let statusBadge = `<span class="badge badge-pending">Pending</span>`;
-            
-            if (row.sheetExists) {
-                if (lastSync && lastSync.teamUrl !== row.teamUrl) {
-                    // Sheet exists, but it's for the WRONG team
-                    statusBadge = `<span class="badge badge-running" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">⚠ URL Changed</span>`;
-                } else {
-                    statusBadge = `<span class="badge badge-done">✓ Done</span>`;
+        // --- SSE Connection ---
+        const evtSource = new EventSource('/api/logs');
+        evtSource.onmessage = (e) => {
+            const data = JSON.parse(e.data);
+            if (data.type === 'log') appendLog(data.level, data.text);
+            if (data.type === 'status') {
+                isRunning = data.running;
+                isLoginActive = !!data.loginActive;
+                updateStatusPill(data.running, data.job, data.loginActive);
+                if (!data.running && !data.loginActive) {
+                    setTimeout(() => { syncData(); }, 1500);
                 }
+            }
+            if (data.type === 'done') {
+                markRowDone(data.leagueName);
+                loadHistory();
+            }
+            if (data.type === 'done_player') {
+                updatePlayerInModal(data.playerName, data.stats);
+            }
+        };
+
+        // --- Log Functions ---
+        function appendLog(level, text) {
+            const panel = document.getElementById('logPanel');
+            if (logEmpty) { panel.innerHTML = ''; logEmpty = false; }
+
+            const now = new Date().toLocaleTimeString('en-IN', { hour12: false });
+            const entry = document.createElement('div');
+            entry.className = 'log-entry fade-in';
+
+            const cls = text.includes('[SUCCESS]') || text.includes('[LOG]') ? 'log-success'
+                : level === 'warn' ? 'log-warn'
+                    : level === 'error' ? 'log-error'
+                        : 'log-info';
+
+            entry.innerHTML = `<span class="log-time">${now}</span><span class="${cls}">${escHtml(text)}</span>`;
+            panel.appendChild(entry);
+            panel.scrollTop = panel.scrollHeight;
+        }
+
+        function clearLogs() {
+            document.getElementById('logPanel').innerHTML = '<div class="log-empty">Logs will appear here when a job runs...</div>';
+            logEmpty = true;
+        }
+
+        function escHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // --- Status Pill ---
+        function updateStatusPill(running, job, loginActive) {
+            const pill = document.getElementById('statusPill');
+            const text = document.getElementById('statusText');
+            const runAllBtn = document.getElementById('runAllBtn');
+            const loginBtn = document.getElementById('loginBtn');
+
+            if (running || loginActive) {
+                pill.classList.add('running');
+                if (loginActive) {
+                    text.textContent = 'Manual Login Active...';
+                    loginBtn.disabled = true;
+                    runAllBtn.disabled = true;
+                } else {
+                    text.textContent = job ? `Running: ${job}` : 'Running...';
+                    runAllBtn.disabled = true;
+                    loginBtn.disabled = true;
+                }
+                document.querySelectorAll('.run-btn').forEach(b => b.disabled = true);
             } else {
-                // Sheet does not exist in client SS
-                statusBadge = `<span class="badge badge-pending">Data Missing</span>`;
+                pill.classList.remove('running');
+                text.textContent = 'Idle';
+                runAllBtn.disabled = false;
+                loginBtn.disabled = false;
+                document.querySelectorAll('.run-btn').forEach(b => b.disabled = false);
+            }
+        }
+
+        // --- Queue ---
+        async function syncData() {
+            const statusText = document.getElementById('statusText');
+            if (isRunning) return; // Don't sync while a job is active to avoid visual jumps
+
+            try {
+                const [queueRes, historyRes] = await Promise.all([
+                    fetch('/api/queue').then(r => r.json()),
+                    fetch('/api/history').then(r => r.json())
+                ]);
+
+                if (queueRes.success) {
+                    queue = queueRes.queue;
+                    document.getElementById('statQueue').textContent = queue.length;
+                }
+
+                if (historyRes.success) {
+                    history = historyRes.history; // Keep original order for lookup
+                    completedUrls.clear();
+                    history.forEach(h => { if (h.teamUrl) completedUrls.add(h.teamUrl); });
+
+                    // Update Stats
+                    const totalPlayers = history.reduce((sum, h) => sum + (parseInt(h.playerCount) || 0), 0);
+                    document.getElementById('statDone').textContent = history.length;
+                    document.getElementById('statPlayers').textContent = totalPlayers;
+                }
+
+                renderQueue();
+                renderHistory([...history].reverse());
+
+                if (!isRunning) document.getElementById('statusPill').classList.remove('running');
+
+            } catch (e) {
+                console.error('Sync failed', e);
+            }
+        }
+
+        function renderQueue() {
+            const tbody = document.getElementById('queueBody');
+            if (queue.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="loading">No rows found in Master Sheet.</td></tr>';
+                return;
             }
 
-            // Optional: Auto-run logic could be added here if a toggle is active
-            // if (needsAutoRun && document.getElementById('autoRunToggle').checked) ...
+            tbody.innerHTML = queue.map(row => {
+                // Find the MOST RECENT history entry for this specific league/team name
+                const lastSync = [...history].reverse().find(h => h.leagueName === row.leagueName);
 
-            let actionButton = '';
-            if (statusBadge.includes('Pending')) {
-                actionButton = `<button class="btn btn-ghost btn-sm run-btn" onclick="runOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>▶ Run</button>`;
-            } else {
-                actionButton = `
+                let statusBadge = `<span class="badge badge-pending">Pending</span>`;
+
+                if (row.sheetExists) {
+                    if (lastSync && lastSync.teamUrl !== row.teamUrl) {
+                        // Sheet exists, but it's for the WRONG team
+                        statusBadge = `<span class="badge badge-running" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">⚠ URL Changed</span>`;
+                    } else {
+                        statusBadge = `<span class="badge badge-done">✓ Done</span>`;
+                    }
+                } else {
+                    // Sheet does not exist in client SS
+                    statusBadge = `<span class="badge badge-pending">Data Missing</span>`;
+                }
+
+                // Optional: Auto-run logic could be added here if a toggle is active
+                // if (needsAutoRun && document.getElementById('autoRunToggle').checked) ...
+
+                let actionButton = '';
+                if (statusBadge.includes('Pending')) {
+                    actionButton = `<button class="btn btn-ghost btn-sm run-btn" onclick="runOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>▶ Run</button>`;
+                } else {
+                    actionButton = `
                     <div style="display:flex; gap: 8px;">
                         <button class="btn btn-ghost btn-sm run-btn" onclick="viewData('${row.targetId}', '${escHtml(row.leagueName)}')">👁 View</button>
                         <button class="btn btn-ghost btn-sm run-btn" style="color: #10b981;" onclick="runOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>➕ Check New</button>
                         <button class="btn btn-ghost btn-sm run-btn" style="color: #ef4444;" onclick="redoOne('${row.teamUrl}', '${row.targetId}', '${escHtml(row.leagueName)}')" ${isRunning ? 'disabled' : ''}>↻ Redo</button>
                     </div>
                 `;
-            }
+                }
 
-            return `<tr id="row-${row.id}">
+                return `<tr id="row-${row.id}">
                 <td><strong>${escHtml(row.leagueName)}</strong></td>
                 <td class="url-cell"><a href="${row.teamUrl}" target="_blank">${row.teamUrl}</a></td>
                 <td>${statusBadge}</td>
                 <td>${actionButton}</td>
             </tr>`;
-        }).join('');
-    }
-
-    function renderHistory(historyData) {
-        const list = document.getElementById('historyList');
-        if (!historyData || historyData.length === 0) {
-            list.innerHTML = '<div class="loading">No extractions logged yet.</div>';
-            return;
+            }).join('');
         }
 
-        list.innerHTML = historyData.map(h => `
+        function renderHistory(historyData) {
+            const list = document.getElementById('historyList');
+            if (!historyData || historyData.length === 0) {
+                list.innerHTML = '<div class="loading">No extractions logged yet.</div>';
+                return;
+            }
+
+            list.innerHTML = historyData.map(h => `
             <div class="history-item fade-in">
                 <div style="overflow:hidden">
                     <div class="history-name">${escHtml(h.leagueName)}</div>
@@ -752,107 +871,121 @@
                 <div class="history-count">${h.playerCount || 0}</div>
             </div>
         `).join('');
-    }
-
-    function markRowDone(leagueName) {
-        // Automatically re-sync stats after completion log
-        syncData();
-    }
-
-    // --- Actions ---
-    async function runOne(teamUrl, targetId, leagueName) {
-        if (isRunning) return;
-        clearLogs();
-        appendLog('info', `Starting job: ${leagueName}`);
-        updateStatusPill(true, leagueName);
-
-        await fetch('/api/run', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ teamUrl, targetId, leagueName, forceRedo: false })
-        });
-    }
-
-    async function redoOne(teamUrl, targetId, leagueName) {
-        if (isRunning) return;
-        const confirmed = confirm(`Are you sure you want to REDO the scrap for ${leagueName}? This will permanently delete the existing "CricHeroes_Players" sheet data and re-extract everything.`);
-        if (!confirmed) return;
-
-        clearLogs();
-        appendLog('warn', `Starting REDO job: ${leagueName}. Deleting old sheet...`);
-        updateStatusPill(true, `${leagueName} (REDO)`);
-
-        await fetch('/api/run', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ teamUrl, targetId, leagueName, forceRedo: true })
-        });
-    }
-
-    async function runAll() {
-        if (isRunning) return;
-        clearLogs();
-        appendLog('info', 'Starting full queue run...');
-        updateStatusPill(true, 'All Teams');
-
-        await fetch('/api/run-all', { method: 'POST' });
-    }
-
-    async function triggerLogin() {
-        if (isRunning || isLoginActive) return;
-        appendLog('info', 'Requesting Manual Login...');
-        const res = await fetch('/api/login', { method: 'POST' }).then(r => r.json());
-        if (!res.success) {
-            appendLog('error', res.error);
-        } else {
-            appendLog('info', 'Login window opened. Please solve the challenge and close the window.');
         }
-    }
 
-    function refreshAll() {
-        syncData();
-    }
+        function markRowDone(leagueName) {
+            // Automatically re-sync stats after completion log
+            syncData();
+        }
 
-    // --- Modal Logic ---
-    let currentModalTargetId = null;
+        // --- Actions ---
+        async function runOne(teamUrl, targetId, leagueName) {
+            if (isRunning) return;
+            clearLogs();
+            appendLog('info', `Starting job: ${leagueName}`);
+            updateStatusPill(true, leagueName);
 
-    async function viewData(targetId, leagueName) {
-        currentModalTargetId = targetId;
-        document.getElementById('modalTitle').textContent = `Data View: ${leagueName}`;
-        document.getElementById('modalTableBody').innerHTML = '<tr><td colspan="6" class="loading">Fetching data from Google Sheets...</td></tr>';
-        document.getElementById('modalOverlay').style.display = 'flex';
+            await fetch('/api/run', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ teamUrl, targetId, leagueName, forceRedo: false })
+            });
+        }
 
-        try {
-            const res = await fetch(`/api/data/${targetId}`).then(r => r.json());
-            if (res.success) {
-                renderModalData(res.data);
+        async function redoOne(teamUrl, targetId, leagueName) {
+            if (isRunning) return;
+            const confirmed = confirm(`Are you sure you want to REDO the scrap for ${leagueName}? This will permanently delete the existing "CricHeroes_Players" sheet data and re-extract everything.`);
+            if (!confirmed) return;
+
+            clearLogs();
+            appendLog('warn', `Starting REDO job: ${leagueName}. Deleting old sheet...`);
+            updateStatusPill(true, `${leagueName} (REDO)`);
+
+            await fetch('/api/run', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ teamUrl, targetId, leagueName, forceRedo: true })
+            });
+        }
+
+        async function runAll() {
+            if (isRunning) return;
+            clearLogs();
+            appendLog('info', 'Starting full queue run...');
+            updateStatusPill(true, 'All Teams');
+
+            await fetch('/api/run-all', { method: 'POST' });
+        }
+
+        async function triggerLogin() {
+            if (isRunning || isLoginActive) return;
+            appendLog('info', 'Requesting Manual Login...');
+            const res = await fetch('/api/login', { method: 'POST' }).then(r => r.json());
+            if (!res.success) {
+                appendLog('error', res.error);
             } else {
-                document.getElementById('modalTableBody').innerHTML = `<tr><td colspan="6" class="log-error" style="text-align:center">${res.error}</td></tr>`;
+                appendLog('info', 'Login window opened. Please solve the challenge and close the window.');
             }
-        } catch (e) {
-            document.getElementById('modalTableBody').innerHTML = '<tr><td colspan="6" class="log-error">Failed to load data.</td></tr>';
-        }
-    }
-
-    function closeModal() {
-        document.getElementById('modalOverlay').style.display = 'none';
-        currentModalTargetId = null;
-    }
-
-    function renderModalData(data) {
-        const tbody = document.getElementById('modalTableBody');
-        if (data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" class="loading">No data found in this sheet.</td></tr>';
-            return;
         }
 
-        tbody.innerHTML = data.map((p, idx) => {
-            const pName = p.name || 'Unknown Player';
-            const safeId = pName.replace(/[^a-z0-9]/gi, '_');
-            const isZero = p.matches === '0' && p.runs === '0' && p.wickets === '0';
-            const statCls = v => (v === '0' || !v) ? 'stat-badge zero' : 'stat-badge';
-            
-            return `
+        function refreshAll() {
+            syncData();
+        }
+
+        // --- Modal Logic ---
+        let currentModalTargetId = null;
+        let currentModalData = [];
+
+        async function viewData(targetId, leagueName) {
+            currentModalTargetId = targetId;
+            document.getElementById('modalTitle').textContent = `Data View: ${leagueName}`;
+            document.getElementById('modalTableBody').innerHTML = '<tr><td colspan="6" class="loading">Fetching data from Google Sheets...</td></tr>';
+            document.getElementById('modalOverlay').style.display = 'flex';
+            document.getElementById('modalSearchInput').value = '';
+
+            try {
+                const res = await fetch(`/api/data/${targetId}`).then(r => r.json());
+                if (res.success) {
+                    currentModalData = res.data;
+                    renderModalData(currentModalData);
+                } else {
+                    document.getElementById('modalTableBody').innerHTML = `<tr><td colspan="6" class="log-error" style="text-align:center">${res.error}</td></tr>`;
+                }
+            } catch (e) {
+                document.getElementById('modalTableBody').innerHTML = '<tr><td colspan="6" class="log-error">Failed to load data.</td></tr>';
+            }
+        }
+
+        function filterModalData() {
+            const query = document.getElementById('modalSearchInput').value.toLowerCase();
+            const filtered = currentModalData.filter(p => {
+                const name = (p.name || '').toLowerCase();
+                const tags = (p.ch_tags || '').toLowerCase();
+                const role = (p.role || '').toLowerCase();
+                return name.includes(query) || tags.includes(query) || role.includes(query);
+            });
+            renderModalData(filtered);
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            currentModalTargetId = null;
+        }
+
+        function renderModalData(data) {
+            const tbody = document.getElementById('modalTableBody');
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="loading">No data found in this sheet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map((p, idx) => {
+                const pName = p.name || 'Unknown Player';
+                const safeId = pName.replace(/[^a-z0-9]/gi, '_');
+                const isZero = p.matches === '0' && p.runs === '0' && p.wickets === '0';
+                const statCls = v => (v === '0' || !v) ? 'stat-badge zero' : 'stat-badge';
+
+                return `
                 <tr id="player-row-${safeId}">
                     <td style="color: var(--text3); font-size: 11px;">${idx + 1}</td>
                     <td>
@@ -876,63 +1009,77 @@
                     </td>
                 </tr>
             `;
-        }).join('');
-    }
+            }).join('');
+        }
 
-    async function retryPlayer(name, profileUrl) {
-        if (isRunning) return;
-        const btnId = `btn-retry-${name.replace(/[^a-z0-9]/gi, '_')}`;
-        const btn = document.getElementById(btnId);
-        btn.classList.add('retrying');
-        btn.disabled = true;
+        async function retryPlayer(name, profileUrl) {
+            if (isRunning) return;
+            const btnId = `btn-retry-${name.replace(/[^a-z0-9]/gi, '_')}`;
+            const btn = document.getElementById(btnId);
+            btn.classList.add('retrying');
+            btn.disabled = true;
 
-        appendLog('warn', `Initiating manual retry for ${name}...`);
+            appendLog('warn', `Initiating manual retry for ${name}...`);
 
-        try {
-            await fetch('/api/scrape/player', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    targetId: currentModalTargetId,
-                    player: { name, profile_url: profileUrl }
-                })
+            try {
+                await fetch('/api/scrape/player', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        targetId: currentModalTargetId,
+                        player: { name, profile_url: profileUrl }
+                    })
+                });
+            } catch (e) {
+                appendLog('error', `Failed to initiate retry for ${name}`);
+                btn.classList.remove('retrying');
+                btn.disabled = false;
+            }
+        }
+
+        function updatePlayerInModal(name, stats) {
+            const rowId = `player-row-${name.replace(/[^a-z0-9]/gi, '_')}`;
+            const row = document.getElementById(rowId);
+            if (!row) return;
+
+            // Update Image
+            const img = row.querySelector('.player-img');
+            if (img && stats.profile_pic) img.src = stats.profile_pic;
+
+            // Update Meta-data
+            const cells = row.querySelectorAll('td');
+            if (cells.length > 5) {
+                cells[2].textContent = stats.place || '';
+                cells[3].textContent = stats.tags || '';
+                cells[4].textContent = stats.batting_style || '';
+                cells[5].textContent = stats.bowling_style || '';
+            }
+
+            // Update badges
+            const badges = row.querySelectorAll('.stat-badge');
+            const vals = [stats.matches, stats.runs, stats.wickets];
+            badges.forEach((b, i) => {
+                b.textContent = vals[i];
+                b.className = (vals[i] === '0' || !vals[i]) ? 'stat-badge zero' : 'stat-badge';
             });
-        } catch (e) {
-            appendLog('error', `Failed to initiate retry for ${name}`);
-            btn.classList.remove('retrying');
-            btn.disabled = false;
-        }
-    }
 
-    function updatePlayerInModal(name, stats) {
-        const rowId = `player-row-${name.replace(/[^a-z0-9]/gi, '_')}`;
-        const row = document.getElementById(rowId);
-        if (!row) return;
+            // Reset button
+            const btnId = `btn-retry-${name.replace(/[^a-z0-9]/gi, '_')}`;
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                btn.classList.remove('retrying');
+                btn.disabled = false;
+            }
 
-        // Update badges
-        const badges = row.querySelectorAll('.stat-badge');
-        const vals = [stats.matches, stats.runs, stats.wickets];
-        badges.forEach((b, i) => {
-            b.textContent = vals[i];
-            b.className = (vals[i] === '0' || !vals[i]) ? 'stat-badge zero' : 'stat-badge';
-        });
-
-        // Reset button
-        const btnId = `btn-retry-${name.replace(/[^a-z0-9]/gi, '_')}`;
-        const btn = document.getElementById(btnId);
-        if (btn) {
-            btn.classList.remove('retrying');
-            btn.disabled = false;
+            // Visual flash success
+            row.style.background = 'rgba(34, 197, 94, 0.1)';
+            setTimeout(() => { row.style.background = ''; }, 2000);
         }
 
-        // Visual flash success
-        row.style.background = 'rgba(34, 197, 94, 0.1)';
-        setTimeout(() => { row.style.background = ''; }, 2000);
-    }
-
-    // --- Init ---
-    syncData();
-    setInterval(syncData, 15000); // Polling every 15 seconds
-</script>
+        // --- Init ---
+        syncData();
+        setInterval(syncData, 15000); // Polling every 15 seconds
+    </script>
 </body>
+
 </html>
